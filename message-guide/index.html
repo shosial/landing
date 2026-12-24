@@ -156,21 +156,32 @@ select{background:rgba(0,0,0,.32);color:#f7f2e9;border:1px solid rgba(217,189,13
 <main>
 <div class="card dark"><div class="eyebrow">למי זה</div><p>למי ששולחים לעסקים את אותה הודעה כללית ולא מקבלים תשובה, ולמי שעוד לא העזו לשלוח.</p><p class="mute"><b>מה לצפות:</b> הרבה הודעות ראשונות לא נענות, גם כשהן טובות. זה לא אומר שנכשלתם. בודקים אחרי כמה הודעות, לא אחרי אחת.</p></div>
 
-<div class="card"><div class="eyebrow">צעד 1 מתוך 6 · 5 דקות</div><h3>בודקים את העסק</h3><p class="mute">בוחרים עסק אחד אמיתי, פותחים את העמוד שלו וממלאים.</p>
+<div class="card"><div class="eyebrow">צעד 1 מתוך 7 · פעם אחת</div><h3>הפרופיל שלכם מוכן?</h3><p class="mute">מי שמקבלים הודעה נכנסים קודם לראות מי שלח.</p><label class="task"><input type="checkbox" id="r1"><span>תמונה ברורה ושם אמיתי</span></label>
+<label class="task"><input type="checkbox" id="r2"><span>בביו כתוב למי אתם עוזרים ובמה</span></label>
+<label class="task"><input type="checkbox" id="r3"><span>יש לפחות 3 דוגמאות תוכן. דוגמה לתרגול מסומנת ככזו</span></label>
+<label class="task"><input type="checkbox" id="r4"><span>ברור איך פונים אליכם</span></label>
+</div>
+
+<div class="card"><div class="eyebrow">צעד 2 מתוך 7 · 5 דקות</div><h3>בוחרים עסק רלוונטי ובודקים אותו</h3><p><b>כדאי לפנות אם לפחות 3 נכונים:</b></p><label class="task"><input type="checkbox" id="k1"><span>עסק קטן, שבעליו כנראה קוראים את ההודעות</span></label>
+<label class="task"><input type="checkbox" id="k2"><span>ברור מה הוא מוכר, והוא פעיל</span></label>
+<label class="task"><input type="checkbox" id="k3"><span>העלה משהו בחודשיים־שלושה האחרונים</span></label>
+<label class="task"><input type="checkbox" id="k4"><span>יש פער שאתם באמת יודעים לעזור בו</span></label>
+<p class="mute" id="fit"></p><p class="mute">בוחרים עסק אחד אמיתי, פותחים את העמוד שלו וממלאים.</p>
 <label class="f" for="biz">שם העסק והתחום</label><input class="in" id="biz" placeholder="למשל: סטודיו נועה, פילאטיס">
 <label class="f" for="sell">מה מוכרים שם</label><input class="in" id="sell" placeholder="למשל: שיעורים בקבוצות קטנות">
 <label class="f" for="last">מתי פרסמו לאחרונה</label><input class="in" id="last" placeholder="למשל: לפני שלושה שבועות">
 <label class="f" for="good">דבר אחד טוב שראיתם</label><textarea id="good" rows="2" placeholder="למשל: הסרטון שבו נועה מדגימה תרגיל לגב"></textarea>
 <label class="f" for="miss">דבר אחד שחסר</label><textarea id="miss" rows="2" placeholder="למשל: אין בעמוד הסבר איך נרשמים לשיעור ניסיון"></textarea></div>
 
-<div class="card"><div class="eyebrow">צעד 2 מתוך 6 · כמה ימים</div><h3>מתחממים לפני ההודעה</h3><p class="mute">כדי שהשם שלכם לא יגיע משום מקום.</p>
+<div class="card"><div class="eyebrow">צעד 3 מתוך 7 · כמה ימים</div><h3>מתחממים לפני ההודעה</h3><p class="mute">כדי שהשם שלכם לא יגיע משום מקום.</p>
 <label class="task"><input type="checkbox" id="w1"><span>עוקבים אחרי העסק</span></label>
 <label class="task"><input type="checkbox" id="w2"><span>מגיבים לפוסט במשפט אמיתי, לא באימוג׳י</span></label>
 <label class="task"><input type="checkbox" id="w3"><span>עונים לסטורי או מגיבים שוב אחרי יום או יומיים</span></label></div>
 
-<div class="card"><div class="eyebrow">צעד 3 מתוך 6</div><h3>כותבים: פרט ספציפי, הצעה קטנה, שאלה אחת</h3>
+<div class="card"><div class="eyebrow">צעד 4 מתוך 7</div><h3>כותבים: פרט ספציפי, הצעה קטנה, שאלה אחת</h3>
 <div class="chips" role="group" aria-label="איך כותבים"><button type="button" class="choice" data-t="solo" aria-pressed="true">לבד</button><button type="button" class="choice" data-t="ai" aria-pressed="false">עם Claude</button></div>
 <div id="solo">
+<label class="f" for="field">הצעה קטנה: בוחרים תחום ולוחצים על רעיון</label><select id="field" style="width:100%"></select><div class="chips" id="bank"></div><p class="mute small">הצעה קטנה היא דבר אחד, שלוקח לכם עד חצי שעה להכין, ושהעסק מבין מיד.</p>
 <label class="f" for="name">איך קוראים לכם</label><input class="in" id="name" placeholder="השם הפרטי">
 <label class="f" for="detail">הפרט הספציפי</label><textarea id="detail" rows="2" placeholder="ראיתי את הסרטון עם התרגיל לגב, ההסבר היה ממש ברור."></textarea>
 <label class="f" for="offer">ההצעה הקטנה</label><textarea id="offer" rows="2" placeholder="יש לי רעיון קצר לפוסט שמסביר איך נרשמים לשיעור ניסיון."></textarea>
@@ -184,18 +195,18 @@ select{background:rgba(0,0,0,.32);color:#f7f2e9;border:1px solid rgba(217,189,13
 <p class="mute">אחרי:</p><div class="msg">היי נועה, כאן דנה. ראיתי את הסרטון עם התרגיל לגב, ההסבר היה ממש ברור. לא מצאתי בעמוד איך נרשמים לשיעור ניסיון, ויש לי רעיון קצר לפוסט שמסביר את זה. רוצה שאשלח?</div>
 <p><b>מה לא לכתוב:</b> מחמאות כלליות, הבטחות, ומחיר בהודעה הראשונה.</p></div>
 
-<div class="card"><div class="eyebrow">צעד 4 מתוך 6</div><h3>בודקים לפני ששולחים</h3>
+<div class="card"><div class="eyebrow">צעד 5 מתוך 7</div><h3>בודקים לפני ששולחים</h3>
 <label class="task"><input type="checkbox" id="c1"><span>כל פרט בהודעה נכון, ובדקתי אותו בעמוד</span></label>
 <label class="task"><input type="checkbox" id="c2"><span>אין מחמאה שאפשר להדביק לכל עסק</span></label>
 <label class="task"><input type="checkbox" id="c3"><span>אין הבטחה ואין מחיר</span></label>
 <label class="task"><input type="checkbox" id="c4"><span>יש שאלה אחת, וקל לענות עליה</span></label>
 <label class="task"><input type="checkbox" id="c5"><span>קראתי בקול, וזה נשמע כמוני</span></label></div>
 
-<div class="card"><div class="eyebrow">צעד 5 מתוך 6</div><h3>שולחים, ומכינים הודעת המשך</h3><p>שולחים ידנית, עסק אחד בכל פעם. אם לא ענו אחרי 3 או 4 ימים, שולחים המשך קצר אחד, עם משהו ביד.</p>
+<div class="card"><div class="eyebrow">צעד 6 מתוך 7</div><h3>שולחים, ומכינים הודעת המשך</h3><p>שולחים ידנית, עסק אחד בכל פעם. אם לא ענו אחרי 3 או 4 ימים, שולחים המשך קצר אחד, עם משהו ביד.</p>
 <div class="msg" id="m2"></div><button type="button" class="btn gold" data-copy="m2">להעתיק את הודעת ההמשך</button>
 <p class="mute">או עם Claude:</p><div class="msg" id="p2"></div><button type="button" class="btn" data-copy="p2">להעתיק את הפרומפט</button></div>
 
-<div class="card"><div class="eyebrow">צעד 6 מתוך 6</div><h3>ענו לכם? ככה ממשיכים</h3>
+<div class="card"><div class="eyebrow">צעד 7 מתוך 7</div><h3>ענו לכם? ככה ממשיכים</h3>
 <p><b>"כן, שלחו"</b></p><div class="msg" id="y1">מעולה, הנה זה: [הדוגמה הקצרה]. שאלה אחת כדי לדייק: מה הכי חשוב לכם שיקרה מהעמוד בחודש הקרוב?</div><button type="button" class="btn" data-copy="y1">להעתיק</button>
 <p><b>ענו על השאלה? מציעים שיחה</b></p><div class="msg" id="y2">הבנתי. נוח לכם שיחה של 15 דקות השבוע? אשאל כמה שאלות, ואם אראה שאני יכול/ה לעזור, אגיד איך.</div><button type="button" class="btn" data-copy="y2">להעתיק</button>
 <p><b>"כמה זה עולה?"</b></p><div class="msg" id="y3">תלוי במה שצריך. ב־15 דקות אבין את זה ואחזור עם מחיר ברור. מתי נוח?</div><button type="button" class="btn" data-copy="y3">להעתיק</button>
@@ -207,18 +218,20 @@ select{background:rgba(0,0,0,.32);color:#f7f2e9;border:1px solid rgba(217,189,13
 <label class="f" for="ans">כמה ענו</label><input class="in" id="ans" inputmode="numeric" placeholder="0">
 <label class="f" for="calls">כמה הגיעו לשיחה</label><input class="in" id="calls" inputmode="numeric" placeholder="0"></div>
 
-<div class="card dark"><div class="eyebrow">רוצים עוד זוג עיניים?</div><h3>שיחת היכרות בוואטסאפ</h3><p class="mute">זו ההודעה שתיפתח. שום דבר לא נשלח עד שלוחצים על שליחה.</p><div class="msg">היי שיריאל, עברתי על מדריך הפנייה ואשמח לשיחת היכרות.</div><a class="btn gold" id="wa" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">לדבר איתי בוואטסאפ</a></div>
+<div class="card dark"><div class="eyebrow">רוצים לעשות את זה ללקוחות?</div><h3>רשימת המייסדים</h3><p class="mute">עדכון ראשון כשהאפליקציה נפתחת.</p><a class="btn gold" href="../founders/?from=message" style="text-align:center;text-decoration:none">להצטרף לרשימה</a></div>
+<div class="card"><h3>שיחת היכרות בוואטסאפ</h3><label class="f" for="q1">איפה אתם עכשיו?</label><select id="q1" style="width:100%"><option>לפני לקוח ראשון</option><option>יש לקוח אחד</option><option>יש כמה לקוחות</option><option>יש לי עסק משלי</option></select><label class="f" for="q2">מה הכי תקוע?</label><select id="q2" style="width:100%"><option>למצוא למי לפנות</option><option>לקבל תשובות</option><option>תוכן שמביא פניות</option><option>לסגור ולהגיד מחיר</option></select><div class="msg" id="wm" style="margin-top:12px"></div><p class="mute">זו ההודעה שתיפתח. שום דבר לא נשלח עד שלוחצים על שליחה.</p><a class="btn gold" id="wa" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">לדבר איתי בוואטסאפ</a></div>
 <button type="button" class="link wipe" id="wipe">לנקות ולהתחיל עסק חדש</button>
 <p class="note">השם והמעקב נשמרים.</p>
 <p class="note">אין כאן הבטחה להכנסה, ללקוחות או לזמן.</p>
 </main>
 <script>
 const $=id=>document.getElementById(id),K='si-guide1';
-const F=['biz','sell','last','good','miss','name','detail','offer','ask','sent','ans','calls'],C=['c1','c2','c3','c4','c5','w1','w2','w3'];
+const F=['biz','sell','last','good','miss','name','detail','offer','ask','sent','ans','calls'],C=['c1','c2','c3','c4','c5','w1','w2','w3','r1','r2','r3','r4','k1','k2','k3','k4'];
 let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
 F.forEach(k=>$(k).value=S[k]||'');C.forEach(k=>$(k).checked=!!S[k]);
 const v=(k,d)=>$(k).value.trim()||d;
 function draw(){
+ const n=['k1','k2','k3','k4'].filter(k=>$(k).checked).length;$('fit').textContent=n>=3?'✓ עסק מתאים, ממשיכים.':`סימנתם ${n}. עם פחות מ־3, כדאי לבחור עסק אחר.`;
  $('m1').textContent=`היי, כאן ${v('name','[שם]')}. ${v('detail','[פרט ספציפי שראיתם]')} ${v('offer','[הצעה קטנה]')} ${v('ask','רוצים שאשלח?')}`;
  const facts=`העסק: ${v('biz','[שם ותחום]')}\nמה מוכרים: ${v('sell','[מה מוכרים]')}\nפרסום אחרון: ${v('last','[מתי]')}\nדבר טוב שראיתי: ${v('good','[דבר אחד]')}\nדבר שחסר: ${v('miss','[דבר אחד]')}`;
  $('p1').textContent=`אני רוצה לשלוח הודעה ראשונה לעסק אמיתי.\n${facts}\n\nכתבו 3 אפשרויות להודעה קצרה בעברית מדוברת, עד 4 משפטים: פרט ספציפי אחד, הצעה קטנה אחת, שאלה אחת. בלי מחמאות כלליות, בלי הבטחות, בלי מחיר. אל תמציאו פרטים שלא נתתי. אם חסר משהו, שאלו אותי.`;
@@ -226,10 +239,21 @@ function draw(){
  $('p2').textContent=`שלחתי לעסק את ההודעה הזו ולא קיבלתי תשובה:\n"${$('m1').textContent}"\n${facts}\n\nכתבו הודעת המשך אחת, עד 3 משפטים, שמוסיפה דבר קטן ומועיל, בלי לחץ ובלי להאשים. אל תמציאו פרטים.`;
 }
 function save(){F.forEach(k=>S[k]=$(k).value);C.forEach(k=>S[k]=$(k).checked);try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
-document.addEventListener('input',()=>{save();draw()});document.addEventListener('change',save);
+document.addEventListener('input',()=>{save();draw()});document.addEventListener('change',()=>{save();draw()});
 document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('solo').hidden=b.dataset.t!=='solo';$('ai').hidden=b.dataset.t!=='ai'});
 document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{const n=$(b.dataset.copy),t=b.textContent;try{await navigator.clipboard.writeText(n.textContent);b.textContent='✓ הועתק'}catch(e){const r=document.createRange();r.selectNodeContents(n);getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='סימנתי את הטקסט, העתיקו ידנית'}setTimeout(()=>b.textContent=t,2000)});
-$('wa').href='https://wa.me/972502411710?text='+encodeURIComponent('היי שיריאל, עברתי על מדריך הפנייה ואשמח לשיחת היכרות.');
-$('wipe').onclick=()=>{const w=$('wipe');if(!w.dataset.sure){w.dataset.sure=1;w.textContent='בטוחים? לחיצה נוספת מוחקת';setTimeout(()=>{delete w.dataset.sure;w.textContent='לנקות ולהתחיל עסק חדש'},3000);return}F.filter(k=>!['name','sent','ans','calls'].includes(k)).forEach(k=>$(k).value='');C.forEach(k=>$(k).checked=false);save();draw();scrollTo(0,0)};
+const BANK={'כושר ובריאות':['תסריט לריל שעונה על שאלה נפוצה של מתחילים','סטורי שמסביר איך נרשמים לשיעור ניסיון','ביו מסודר: למי, מה ואיך מתחילים'],
+'יופי וטיפוח':['ריל לפני ואחרי, באישור הלקוחה או הלקוח','היילייט מחירון ושעות','3 תשובות מוכנות לשאלות שחוזרות'],
+'אוכל ומסעדות':['ריל קצר של הכנת מנה אחת','סטורי עם המנה של השבוע','היילייט הזמנות: איך, מתי ומאיפה'],
+'חנות ומוצרים':['ריל שמראה מוצר אחד בשימוש','קרוסלה: איך בוחרים בין שני מוצרים','היילייט משלוחים והחזרות'],
+'שירות מקצועי':['קרוסלה: 3 טעויות שלקוחות עושים לפני שפונים','תסריט לסרטון שמסביר איך נראה התהליך','ביו עם משפט ברור אחד ופעולה אחת']};
+Object.keys(BANK).forEach(k=>$('field').add(new Option(k,k)));
+function bank(){$('bank').replaceChildren(...BANK[$('field').value].map(o=>{const b=document.createElement('button');b.type='button';b.className='choice';b.textContent=o;b.onclick=()=>{$('offer').value='יש לי רעיון קטן בשבילכם: '+o+'.';save();draw()};return b}))}
+$('field').onchange=bank;bank();
+function waMsg(){const t=`היי שיריאל, עברתי על מדריך הפנייה ואשמח לשיחת היכרות.
+איפה אני: ${$('q1').value}
+מה תקוע: ${$('q2').value}`;$('wm').textContent=t;$('wa').href='https://wa.me/972502411710?text='+encodeURIComponent(t)}
+['q1','q2'].forEach(i=>$(i).onchange=waMsg);waMsg();
+$('wipe').onclick=()=>{const w=$('wipe');if(!w.dataset.sure){w.dataset.sure=1;w.textContent='בטוחים? לחיצה נוספת מוחקת';setTimeout(()=>{delete w.dataset.sure;w.textContent='לנקות ולהתחיל עסק חדש'},3000);return}F.filter(k=>!['name','sent','ans','calls'].includes(k)).forEach(k=>$(k).value='');C.filter(k=>k[0]!=='r').forEach(k=>$(k).checked=false);save();draw();scrollTo(0,0)};
 draw();
 </script></body></html>
