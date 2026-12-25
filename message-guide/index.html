@@ -170,6 +170,14 @@ select{background:rgba(0,0,0,.32);color:#f7f2e9;border:1px solid rgba(217,189,13
 <a class="btn" href="https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=IL" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">ספריית המודעות של מטא</a>
 <p class="mute small">לכל עסק פותחים את העמוד, את הביו, את הביקורות ואת האתר. בספריית המודעות מחפשים את שם העמוד. מסמנים רק מה שראיתם.</p>
 <div id="found"></div>
+<div class="eyebrow" style="margin-top:18px">או עם Claude</div>
+<p><b>1. רשימה ראשונה.</b> ממלאים תחום ועיר למעלה, מעתיקים ומדביקים בשיחה חדשה ב־<a href="https://claude.ai" target="_blank" rel="noopener" style="color:var(--gold-l)">claude.ai</a> עם חיפוש באינטרנט.</p>
+<div class="msg" id="f1"></div><button type="button" class="btn gold" data-copy="f1">להעתיק את הפרומפט</button>
+<details><summary><b>2. רשימה חדשה כל בוקר</b></summary>
+<p>באפליקציה של Claude במחשב: לשונית Code, ואז Routines, New routine, ובוחרים Local. בוחרים תיקייה ריקה, פעם ביום, ומדביקים את הפרומפט. צריך מנוי בתשלום.</p>
+<p class="mute">זה רץ רק כשהאפליקציה פתוחה והמחשב ער. בפעם הראשונה מריצים ידנית ובודקים את התוצאה.</p>
+<div class="msg" id="f2"></div><button type="button" class="btn" data-copy="f2">להעתיק את הפרומפט</button></details>
+<p class="mute small">לפני שפונים, פותחים כל קישור ובודקים. מה ש־Claude לא הצליח לפתוח, בודקים לבד. רשימה היא לא אישור לשלוח פרסומת.</p>
 <p class="mute small">הציון עוזר לבחור למי לפנות קודם. הוא לא מוכיח שהעסק צריך עזרה. פונים ידנית, אחד־אחד, ולא בשליחה המונית.</p>
 <p><b>בחינם לומדים את השיטה ומוצאים חמישה עסקים. באפליקציה, כשתיפתח, המערכת תמצא אותם בשבילכם כל שבוע.</b></p>
 <a class="link" href="../founders/?from=finder">להצטרף לרשימת המייסדים ←</a></div>
@@ -218,7 +226,7 @@ select{background:rgba(0,0,0,.32);color:#f7f2e9;border:1px solid rgba(217,189,13
 <p style="margin-top:14px"><b>ביקורת הפוכה:</b> Claude קורא את ההודעה כמו בעל עסק עסוק ואומר למה היה מתעלם ממנה.</p><div class="msg" id="p3"></div><button type="button" class="btn" data-copy="p3">להעתיק את הפרומפט</button></div>
 
 <div class="card"><div class="eyebrow">צעד 6 מתוך 7</div><h3>שולחים, ומכינים הודעת המשך</h3><p>שולחים ידנית, עסק אחד בכל פעם. אם לא ענו אחרי 3 או 4 ימים, שולחים המשך קצר אחד, עם משהו ביד.</p>
-<div class="msg" id="m2"></div><button type="button" class="btn gold" data-copy="m2">להעתיק את הודעת ההמשך</button>
+<p class="mute"><b>בוואטסאפ, SMS ומייל:</b> בלי הסכמה מראש לא שולחים פרסומת. לעסק אפשר לפנות פעם אחת ולשאול אם מסכימים. שם לא שולחים המשך למי שלא ענה.</p><div class="msg" id="m2"></div><button type="button" class="btn gold" data-copy="m2">להעתיק את הודעת ההמשך</button>
 <p class="mute">או עם Claude:</p><div class="msg" id="p2"></div><button type="button" class="btn" data-copy="p2">להעתיק את הפרומפט</button></div>
 
 <div class="card"><div class="eyebrow">צעד 7 מתוך 7</div><h3>ענו לכם? ככה ממשיכים</h3>
@@ -275,7 +283,15 @@ log();
 const SIG=[['ig','עמוד האינסטגרם לא פעיל או חלש'],['bio','אין קישור להזמנה בביו'],['rev','ביקורות טובות בגוגל, אבל נוכחות חלשה ברשת'],['ads','אין מודעות פעילות בספריית המודעות'],['site','האתר לא מעודכן']];
 S.found=S.found||[];
 function store(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
-function mapsLink(){$('maps').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(($('area').value+' '+$('city').value).trim()||'עסקים קטנים')}
+function prompts(){const a=$('area').value.trim()||'[תחום]',c=$('city').value.trim()||'[עיר]';
+ const rules=`לכל עסק בדקו: 1. עמוד אינסטגרם לא פעיל או חלש 2. אין קישור להזמנה בביו 3. ביקורות טובות בגוגל מול נוכחות חלשה ברשת 4. אין מודעות פעילות בספריית המודעות של מטא 5. אתר לא מעודכן.
+הציגו טבלה: שם העסק, טלפון, אתר, אינסטגרם, ציון מתוך 5, סיבה אחת ספציפית לפנות, קישור למקום שבו ראיתם.
+רק מידע עסקי ציבורי שבאמת מצאתם. מה שלא מצאתם נשאר ריק. מה שלא הצלחתם לבדוק כתבו "לבדוק ידנית" ולא נספר בציון. בלי לינקדאין ובלי פרטים אישיים. אל תשלחו כלום לאף אחד.`;
+ $('f1').textContent=`מצאו עד 5 עסקים קטנים בתחום ${a} ב${c}. אם מצאתם פחות, אמרו זאת ואל תשלימו בניחושים.
+${rules}`;
+ $('f2').textContent=`מצאו עד 5 עסקים קטנים בתחום ${a} ב${c} שעוד לא מופיעים בקובץ leads.csv שבתיקייה, והוסיפו אותם לקובץ (אם אין קובץ, צרו אותו). בסוף כתבו כמה נוספו.
+${rules}`}
+function mapsLink(){prompts();$('maps').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(($('area').value+' '+$('city').value).trim()||'עסקים קטנים')}
 for(let i=0;i<5;i++){
  const f=S.found[i]=S.found[i]||{n:'',r:'',s:{}};
  const d=document.createElement('details');d.style.margin='10px 0';
