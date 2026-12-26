@@ -179,7 +179,7 @@ const fill=t=>t.replace('{faq}',v('faq','[השאלה הנפוצה]')).replace('{
 function load(){F.forEach(k=>$(k).value=S[k]||'');C.forEach(k=>$(k).checked=!!S[k]);$('day').value=S.d;loadDay()}
 function loadDay(){const w=S.w[S.d]||{};P.forEach(k=>$(k).value=w[k]||'');$('read').checked=false;$('why').textContent=''}
 const dot=t=>/[.?!]$/.test(t)?t:t+'.';
-const HOOK=['למה בכלל פתחתי את העסק?','זו השאלה ששואלים אותי הכי הרבה','ככה זה נראה אצלנו מבפנים','חוששים להתחיל? זה בשבילכם','לא חייבים להאמין לי, תראו','זה קורה גם לכם?','מוכר לכם? אפשר להתחיל לשנות'];
+const HOOK=['למה בכלל פתחתי את העסק?','יש לכם את השאלה הזאת?','ככה זה נראה אצלנו מבפנים','חוששים להתחיל? זה בשבילכם','לא חייבים להאמין לי, תראו','זה קורה גם לכם?','מוכר לכם? אפשר להתחיל לשנות'];
 function draft(i){const sell=dot(v('sell','[מה מוכרים]')),pain=dot(v('pain','[מה מציק ללקוחות]')),proof=dot(v('proof','[משהו אמיתי להראות]')),faq=v('faq','[השאלה הנפוצה]');
  const mid=[`"${pain}" מוכר? בשביל זה יש ${sell} ${proof}`,`${faq} התשובה נמצאת במה שרואים כאן: ${proof}`,`${sell} ${proof}`,`"${pain}" אם זה מוכר לכם: ${proof}`,proof,`"${pain}" ${proof}`,`"${pain}" בשביל זה יש ${sell} ${proof}`][i];
  return {open:HOOK[i],mid,end:dot(i===5?'ענו לי כאן בסטורי':v('act','[משפט הסיום]')),cap:`"${pain}"
