@@ -265,7 +265,8 @@ const v=(k,d)=>$(k).value.trim()||d;
 function draw(){
  const n=['k1','k2','k3','k4'].filter(k=>$(k).checked).length;$('fit').textContent=n>=3?'✓ עסק מתאים, ממשיכים.':`סימנתם ${n}. עם פחות מ־3, כדאי לבחור עסק אחר.`;
  const hi=v('owner','')?'היי '+v('owner',''):'היי',proof=v('show','');
- $('m1').textContent=`${hi}, כאן ${v('name','[שם]')}. ${v('detail','[פרט ספציפי שראיתם]')} ${v('offer','[הצעה קטנה]')} ${proof?proof+' ':''}${v('ask','רוצים שאשלח?')}`;
+ const end=(x,p='.')=>/[.!?…:]$/.test(x)?x:x+p;
+ $('m1').textContent=`${hi}, כאן ${v('name','[שם]')}. ${end(v('detail','[פרט ספציפי שראיתם]'))} ${end(v('offer','[הצעה קטנה]'))} ${proof?end(proof)+' ':''}${end(v('ask','רוצים שאשלח?'),'?')}`;
  const facts=`${v('owner','')?'שם בעל/ת העסק: '+v('owner','')+'\n':''}העסק: ${v('biz','[שם ותחום]')}\nמה מוכרים: ${v('sell','[מה מוכרים]')}\nפרסום אחרון: ${v('last','[מתי]')}\nדבר טוב שראיתי: ${v('good','[דבר אחד]')}\nדבר שחסר: ${v('miss','[דבר אחד]')}`;
  $('p1').textContent=`אני רוצה לשלוח הודעה ראשונה לעסק אמיתי.\n${facts}\n\nכתבו 3 אפשרויות להודעה קצרה בעברית מדוברת, עד 4 משפטים: פרט ספציפי אחד, הצעה קטנה אחת, שאלה אחת. בלי מחמאות כלליות, בלי הבטחות, בלי מחיר. אל תמציאו פרטים שלא נתתי. אם חסר משהו, שאלו אותי.`;
  $('m2').textContent=`${hi}, כאן ${v('name','[שם]')} שוב. הכנתי דוגמה קצרה לרעיון שכתבתי. לשלוח? אם זה לא הזמן, זה בסדר גמור.`;
@@ -322,4 +323,4 @@ function waMsg(){const t=`היי שיריאל, עברתי על מדריך הפנ
 ['q1','q2'].forEach(i=>$(i).onchange=waMsg);waMsg();
 $('wipe').onclick=()=>{const w=$('wipe');if(!w.dataset.sure){w.dataset.sure=1;w.textContent='בטוחים? לחיצה נוספת מוחקת';setTimeout(()=>{delete w.dataset.sure;w.textContent='לנקות ולהתחיל עסק חדש'},12000);return}F.filter(k=>!['name','sent','ans','calls','show','vary'].includes(k)).forEach(k=>$(k).value='');C.filter(k=>k[0]!=='r').forEach(k=>$(k).checked=false);save();draw();scrollTo(0,0);delete w.dataset.sure;w.textContent='✓ נוקה. אפשר להתחיל';setTimeout(()=>w.textContent='לנקות ולהתחיל עסק חדש',8000)};
 draw();
-</script><script src="../track.js" defer></script></body></html>
+</script><p class="legal" style="text-align:center;font-size:12px;opacity:.65;max-width:520px;margin:0 auto;padding:6px 16px">המדריך ללמידה בלבד, אין הבטחה להכנסה, ללקוחות או לזמן תוצאה.</p><script src="../track.js" defer></script></body></html>

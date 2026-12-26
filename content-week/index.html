@@ -221,4 +221,4 @@ function waMsg(){const t=`היי שיריאל, עברתי על מדריך שבו
 ['q1','q2'].forEach(i=>$(i).onchange=waMsg);waMsg();
 $('wipe').onclick=()=>{const w=$('wipe');if(!w.dataset.sure){w.dataset.sure=1;w.textContent='בטוחים? לחיצה נוספת מוחקת';setTimeout(()=>{delete w.dataset.sure;w.textContent='לנקות ולהתחיל עסק חדש'},12000);return}delete w.dataset.sure;w.textContent='✓ נוקה. אפשר להתחיל';setTimeout(()=>w.textContent='לנקות ולהתחיל עסק חדש',8000);S={d:0,w:{}};try{localStorage.removeItem(K)}catch(e){}load();draw();scrollTo(0,0)};
 load();draw();
-</script><script src="../track.js" defer></script></body></html>
+</script><p class="legal" style="text-align:center;font-size:12px;opacity:.65;max-width:520px;margin:0 auto;padding:6px 16px">המדריך ללמידה בלבד, אין הבטחה להכנסה, ללקוחות או לזמן תוצאה.</p><script src="../track.js" defer></script></body></html>
