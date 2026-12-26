@@ -211,12 +211,12 @@ function weekly(box,tasks){
  upd();box.append(c,P('הסימונים נשמרים בדפדפן הזה. כדאי לשמור את הקישור ולחזור במהלך השבוע.','mute'));
 }
 function consult(box,summary){
- const msg='היי שיריאל, אשמח לשיחת ייעוץ חינם. '+summary();
  const out=el('p',{className:'mute',role:'status'});
- const full=()=>'היי שיריאל, אשמח לשיחת ייעוץ חינם. '+summary();
+ const full=()=>'היי שיריאל, נתקעתי ואשמח לשאול משהו. '+summary();
  const link=(t,href)=>el('a',{className:'btn gold',href:href(),target:'_blank',rel:'noopener',onclick:e=>{e.currentTarget.href=href()}},t);
- const act=WHATSAPP?link('לדבר איתי בוואטסאפ',()=>'https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(full())):BOOKING?link('לקביעת שיחה',()=>BOOKING):btn('להעתיק הודעה מוכנה',async()=>{try{await navigator.clipboard.writeText(full());out.textContent='הועתק! עכשיו שולחים לי בהודעה באינסטגרם.'}catch(e){out.textContent=full()}},'gold');
- box.append(card('dark',el('div',{className:'eyebrow'},'רוצים עוד זוג עיניים?'),el('h3',{},'שיחת ייעוץ חינם, 20 דקות'),P('בלי מכירה, רק להבין איפה אתם עומדים ומה הצעד הבא.','mute'),preview(full),act,out));
+ const act=WHATSAPP?link('לדבר איתי בוואטסאפ',()=>'https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(full())):btn('להעתיק הודעה מוכנה',async()=>{try{await navigator.clipboard.writeText(full());out.textContent='הועתק! עכשיו שולחים לי בהודעה באינסטגרם.'}catch(e){out.textContent=full()}},'gold');
+ const c=card('dark',el('h3',{},'נתקעתם? כתבו לי'),preview(full),act,out,el('p',{className:'mute'},'או ',el('a',{className:'link',href:'../founders/?from='+ID},'להצטרף לרשימת המייסדים'),' ולקבל עדכון כשהאפליקציה תיפתח.'));
+ c.dataset.ev='result';box.append(c);
 }
 const who=line=>el('div',{className:'me-card'},el('div',{},el('b',{},'שיריאל תורג׳מן'),el('span',{},line)));
 const restart=(box,t)=>box.append(el('button',{type:'button',className:'link',onclick:()=>{S.step=0;S.a={};save();render();toast('✓ התשובות נמחקו. מתחילים מחדש.')}},t));
@@ -537,4 +537,4 @@ SCREENS.push(
 SCREENS.push(mockScreen);
 dbReady.then(()=>{if(S.step>=7)render()});
 
-render();</script></body></html>
+render();</script><script src="../track.js" defer></script></body></html>

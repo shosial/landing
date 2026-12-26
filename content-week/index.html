@@ -213,10 +213,10 @@ $('copyS').onclick=async()=>{const need=[['sell','מה העסק מוכר'],['pai
  if(words(val('open'))>7){$('why').textContent='הפתיחה ארוכה מ־7 מילים.';return}
  if(!$('read').checked){$('why').textContent='קודם קוראים בקול ומסמנים את התיבה.';return}
  try{await navigator.clipboard.writeText($('script').textContent);$('why').textContent='✓ הועתק'}catch(e){$('why').textContent='לא הצלחתי להעתיק. סמנו את הטקסט והעתיקו ידנית.'}};
-function waMsg(){const t=`היי שיריאל, עברתי על מדריך שבוע התוכן ואשמח לשיחת היכרות.
+function waMsg(){const t=`היי שיריאל, עברתי על מדריך שבוע התוכן ואשמח לשאול משהו.
 איפה אני: ${$('q1').value}
 מה תקוע: ${$('q2').value}`;$('wm').textContent=t;$('wa').href='https://wa.me/972502411710?text='+encodeURIComponent(t)}
 ['q1','q2'].forEach(i=>$(i).onchange=waMsg);waMsg();
 $('wipe').onclick=()=>{const w=$('wipe');if(!w.dataset.sure){w.dataset.sure=1;w.textContent='בטוחים? לחיצה נוספת מוחקת';setTimeout(()=>{delete w.dataset.sure;w.textContent='לנקות ולהתחיל עסק חדש'},3000);return}delete w.dataset.sure;w.textContent='לנקות ולהתחיל עסק חדש';S={d:0,w:{}};try{localStorage.removeItem(K)}catch(e){}load();draw();scrollTo(0,0)};
 load();draw();
-</script></body></html>
+</script><script src="../track.js" defer></script></body></html>

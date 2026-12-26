@@ -314,10 +314,10 @@ const BANK={'כושר ובריאות':['תסריט לריל שעונה על שא
 Object.keys(BANK).forEach(k=>$('field').add(new Option(k,k)));
 function bank(){$('bank').replaceChildren(...BANK[$('field').value].map(o=>{const b=document.createElement('button');b.type='button';b.className='choice';b.textContent=o;b.onclick=()=>{$('offer').value='יש לי רעיון קטן בשבילכם: '+o+'.';save();draw()};return b}))}
 $('field').onchange=bank;bank();
-function waMsg(){const t=`היי שיריאל, עברתי על מדריך הפנייה ואשמח לשיחת היכרות.
+function waMsg(){const t=`היי שיריאל, עברתי על מדריך הפנייה ואשמח לשאול משהו.
 איפה אני: ${$('q1').value}
 מה תקוע: ${$('q2').value}`;$('wm').textContent=t;$('wa').href='https://wa.me/972502411710?text='+encodeURIComponent(t)}
 ['q1','q2'].forEach(i=>$(i).onchange=waMsg);waMsg();
 $('wipe').onclick=()=>{const w=$('wipe');if(!w.dataset.sure){w.dataset.sure=1;w.textContent='בטוחים? לחיצה נוספת מוחקת';setTimeout(()=>{delete w.dataset.sure;w.textContent='לנקות ולהתחיל עסק חדש'},3000);return}F.filter(k=>!['name','sent','ans','calls','show','vary'].includes(k)).forEach(k=>$(k).value='');C.filter(k=>k[0]!=='r').forEach(k=>$(k).checked=false);save();draw();scrollTo(0,0)};
 draw();
-</script></body></html>
+</script><script src="../track.js" defer></script></body></html>
