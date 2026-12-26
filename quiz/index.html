@@ -218,11 +218,11 @@ function consult(box,summary){
  const act=WHATSAPP?link('לדבר איתי בוואטסאפ',()=>'https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(full())):BOOKING?link('לקביעת שיחה',()=>BOOKING):btn('להעתיק הודעה מוכנה',async()=>{try{await navigator.clipboard.writeText(full());out.textContent='הועתק! עכשיו שולחים לי בהודעה באינסטגרם.'}catch(e){out.textContent=full()}},'gold');
  box.append(card('dark',el('div',{className:'eyebrow'},'רוצים עוד זוג עיניים?'),el('h3',{},'שיחת ייעוץ חינם, 20 דקות'),P('בלי מכירה, רק להבין איפה אתם עומדים ומה הצעד הבא.','mute'),preview(full),act,out));
 }
-const who=line=>el('div',{className:'me-card'},el('img',{src:PHOTO,alt:'שיריאל תורג׳מן'}),el('div',{},el('b',{},'שיריאל תורג׳מן'),el('span',{},line)));
+const who=line=>el('div',{className:'me-card'},el('div',{},el('b',{},'שיריאל תורג׳מן'),el('span',{},line)));
 const restart=(box,t)=>box.append(el('button',{type:'button',className:'link',onclick:()=>{S.step=0;S.a={};save();render();toast('✓ התשובות נמחקו. מתחילים מחדש.')}},t));
 /* start over on this device: answers, texts, ticks and uploaded files */
-document.querySelector('main').append(el('button',{type:'button',className:'link wipe',onclick:async()=>{
- if(!confirm('למחוק את כל מה שמילאתם כאן, כולל תמונות וסרטונים, ולהתחיל מחדש?'))return;
+document.querySelector('main').append(el('button',{type:'button',className:'link wipe',onclick:async e=>{const w=e.currentTarget;
+ if(!w.dataset.sure){w.dataset.sure=1;w.textContent='בטוחים? לחיצה נוספת מוחקת הכול';setTimeout(()=>{delete w.dataset.sure;w.textContent='לאפס הכול ולהתחיל מחדש'},4000);return}
  window.wiping=true;
  if(ID==='diagnosis')await new Promise(done=>{const r=indexedDB.deleteDatabase('si-media');r.onsuccess=r.onerror=done;r.onblocked=done;setTimeout(done,1500)});
  try{localStorage.removeItem('si-'+ID)}catch(e){}
@@ -239,9 +239,10 @@ try{if(sessionStorage.getItem('si-wiped')){sessionStorage.removeItem('si-wiped')
 
 const Q=["מעניין אתכם להבין למה אנשים קונים דברים?","אתם נהנים ליצור, לכתוב, לצלם או להסביר רעיונות?","אתם מוכנים לדבר עם בעלי עסקים, גם כשזה מביך בהתחלה?","אתם יכולים להתמיד כמה חודשים בלי לראות תוצאה מיד?","אתם מעדיפים לבנות משהו משלכם, גם אם בהתחלה זה פחות בטוח מעבודה קבועה?"];
 const DIRS={social:['סושיאל ותוכן','לבנות נוכחות ותוכן לעסק'],ads:['קמפיינים ממומנים','מודעות, מספרים ושיפור'],copy:['כתיבה שיווקית','מסרים שמדברים לכאב'],video:['צילום ועריכה','סרטונים שעסקים צריכים']};
-const WORDS={social:['סושיאל','תוכן','אינסטגרם','טיקטוק','פוסט','סטורי','קהילה','מול מצלמה'],ads:['מספר','אקסל','ניתוח','נתונים','קמפיין','ממומן','לתכנן','לסדר'],copy:['לכתוב','כתיבה','כותב','להסביר','טקסט','מילים','ניסוח','סיפור'],video:['צילום','לצלם','צילמתי','עריכה','לערוך','ערכתי','סרטון','וידאו','קאפקאט']};
+const WORDS={social:['סושיאל','תוכן','אינסטגרם','טיקטוק','פוסט','סטורי','קהילה','מול מצלמה'],ads:['מספרים','אקסל','ניתוח','נתונים','קמפיין','ממומן','לתכנן','לסדר'],copy:['לכתוב','כתיבה','כותב','להסביר','טקסט','מילים','ניסוח','סיפור'],video:['צילום','לצלם','צילמתי','מצלם','מצלמת','עריכה','לערוך','ערכתי','עורך','עורכת','סרטון','וידאו','קאפקאט']};
 /* a suggestion from the person's own words: what comes easily counts double, what they quit counts against */
-const suggest=()=>{let best=null;for(const k in WORDS){let n=0,hit=[];for(const [f,w] of [['easy',2],['tried',1],['stopped',-1]])for(const word of WORDS[k])if((S.a[f]||'').includes(word)){n+=w;if(w>0&&!hit.includes(word))hit.push(word)}if(n>0&&(!best||n>best.n))best={k,n,hit}}return best};
+const has=(t,word)=>[...t.matchAll(new RegExp('(^|[^א-ת])[ושהלבמכ]{0,2}'+word+'(ים|ות)?(?![א-ת])','g'))].some(m=>!/(לא|בלי)( [א-ת]+)?\s*$/.test(t.slice(0,m.index+m[1].length)));
+const suggest=()=>{const all=[];for(const k in WORDS){let n=0,hit=[];for(const [f,w] of [['easy',2],['tried',1],['stopped',-1]])for(const word of WORDS[k])if(has(S.a[f]||'',word)){n+=w;if(w>0&&!hit.includes(word))hit.push(word)}if(n>0)all.push({k,n,hit})}all.sort((x,y)=>y.n-x.n);return all[0]&&(!all[1]||all[0].n>all[1].n)?all[0]:null};
 const WEEKS={social:['לדבר עם בעל עסק אחד ולשאול מה הכי קשה לו בתוכן','לכתוב ולצלם 3 תכנים לדוגמה לעסק שאתם מכירים','להראות אותם לבעל העסק ולשפר לפי מה שאמר','להציע לעסק אחד שבוע תוכן לניסיון'],
  ads:['לדבר עם בעל עסק אחד ולשאול איך מגיעים אליו לקוחות היום','לעבור על 5 מודעות בספריית המודעות של Meta ולרשום מה חוזר','לבנות טיוטה: קהל, הצעה ו־3 מודעות (בלי להעלות כסף)','להציג את הטיוטה לבעל העסק ולשמוע מה חסר לו'],
  copy:['לדבר עם בעל עסק אחד ולרשום את המשפטים שהוא אומר','לכתוב 10 פתיחות לפוסט מתוך המשפטים האלה','לכתוב דף או פוסט מכירה אחד לעסק','לבקש משני אנשים לקרוא ולהגיד מה לא ברור'],

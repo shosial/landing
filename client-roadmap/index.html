@@ -218,11 +218,11 @@ function consult(box,summary){
  const act=WHATSAPP?link('לדבר איתי בוואטסאפ',()=>'https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(full())):BOOKING?link('לקביעת שיחה',()=>BOOKING):btn('להעתיק הודעה מוכנה',async()=>{try{await navigator.clipboard.writeText(full());out.textContent='הועתק! עכשיו שולחים לי בהודעה באינסטגרם.'}catch(e){out.textContent=full()}},'gold');
  box.append(card('dark',el('div',{className:'eyebrow'},'רוצים עוד זוג עיניים?'),el('h3',{},'שיחת ייעוץ חינם, 20 דקות'),P('בלי מכירה, רק להבין איפה אתם עומדים ומה הצעד הבא.','mute'),preview(full),act,out));
 }
-const who=line=>el('div',{className:'me-card'},el('img',{src:PHOTO,alt:'שיריאל תורג׳מן'}),el('div',{},el('b',{},'שיריאל תורג׳מן'),el('span',{},line)));
+const who=line=>el('div',{className:'me-card'},el('div',{},el('b',{},'שיריאל תורג׳מן'),el('span',{},line)));
 const restart=(box,t)=>box.append(el('button',{type:'button',className:'link',onclick:()=>{S.step=0;S.a={};save();render();toast('✓ התשובות נמחקו. מתחילים מחדש.')}},t));
 /* start over on this device: answers, texts, ticks and uploaded files */
-document.querySelector('main').append(el('button',{type:'button',className:'link wipe',onclick:async()=>{
- if(!confirm('למחוק את כל מה שמילאתם כאן, כולל תמונות וסרטונים, ולהתחיל מחדש?'))return;
+document.querySelector('main').append(el('button',{type:'button',className:'link wipe',onclick:async e=>{const w=e.currentTarget;
+ if(!w.dataset.sure){w.dataset.sure=1;w.textContent='בטוחים? לחיצה נוספת מוחקת הכול';setTimeout(()=>{delete w.dataset.sure;w.textContent='לאפס הכול ולהתחיל מחדש'},4000);return}
  window.wiping=true;
  if(ID==='diagnosis')await new Promise(done=>{const r=indexedDB.deleteDatabase('si-media');r.onsuccess=r.onerror=done;r.onblocked=done;setTimeout(done,1500)});
  try{localStorage.removeItem('si-'+ID)}catch(e){}
@@ -402,7 +402,7 @@ const SCREENS=[
 S.m=S.m||{};
 const v=k=>(S.m[k]||'').toString().trim();
 const set=(k,val)=>{S.m[k]=val;save();refresh()};
-const copyBtn=k=>el('button',{type:'button',className:'link copy',onclick:async e=>{const b=e.currentTarget,t=v(k);if(!t){b.textContent='עוד אין מה להעתיק';return}try{await navigator.clipboard.writeText(t);b.textContent='✓ הועתק'}catch(x){b.textContent='מסמנים את הטקסט ומעתיקים'}setTimeout(()=>b.textContent='⧉ להעתיק',2000)}},'⧉ להעתיק');
+const copyBtn=k=>el('button',{type:'button',className:'link copy',onclick:async e=>{const b=e.currentTarget,t=v(k);if(!t||t.includes('[')){b.textContent=t?'קודם מחליפים את מה שבסוגריים':'עוד אין מה להעתיק';setTimeout(()=>b.textContent='⧉ להעתיק',2500);return}try{await navigator.clipboard.writeText(t);b.textContent='✓ הועתק'}catch(x){b.textContent='מסמנים את הטקסט ומעתיקים'}setTimeout(()=>b.textContent='⧉ להעתיק',2000)}},'⧉ להעתיק');
 const inp=(k,label,ph,type)=>{const id='m-'+k;const a={id,placeholder:ph||'',value:S.m[k]||'',oninput:e=>set(k,e.target.value)};
  if(type)return [el('label',{className:'f',htmlFor:id},label),el('input',{...a,type,className:'in'})];
  return [el('label',{className:'f',htmlFor:id},label),el('textarea',{...a,rows:2,maxLength:300}),copyBtn(k)]};

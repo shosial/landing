@@ -181,7 +181,7 @@ function loadDay(){const w=S.w[S.d]||{};P.forEach(k=>$(k).value=w[k]||'');$('rea
 const dot=t=>/[.?!]$/.test(t)?t:t+'.';
 const HOOK=['למה בכלל פתחתי את העסק?','זו השאלה ששואלים אותי הכי הרבה','ככה זה נראה אצלנו מבפנים','חוששים להתחיל? זה בשבילכם','לא חייבים להאמין לי, תראו','זה קורה גם לכם?','מוכר לכם? אפשר להתחיל לשנות'];
 function draft(i){const sell=dot(v('sell','[מה מוכרים]')),pain=dot(v('pain','[מה מציק ללקוחות]')),proof=dot(v('proof','[משהו אמיתי להראות]')),faq=v('faq','[השאלה הנפוצה]');
- const mid=[`שוב ושוב שמעתי: "${pain}" ובשביל זה יש ${sell} ${proof}`,`${faq} התשובה נמצאת במה שרואים כאן: ${proof}`,`${sell} ${proof}`,`הרבה אומרים לי: "${pain}" ${proof}`,proof,`"${pain}" ${proof}`,`"${pain}" בשביל זה יש ${sell} ${proof}`][i];
+ const mid=[`"${pain}" מוכר? בשביל זה יש ${sell} ${proof}`,`${faq} התשובה נמצאת במה שרואים כאן: ${proof}`,`${sell} ${proof}`,`"${pain}" אם זה מוכר לכם: ${proof}`,proof,`"${pain}" ${proof}`,`"${pain}" בשביל זה יש ${sell} ${proof}`][i];
  return {open:HOOK[i],mid,end:dot(i===5?'ענו לי כאן בסטורי':v('act','[משפט הסיום]')),cap:`"${pain}"
 ${v('act','[משפט הסיום]')}`}}
 const words=t=>t.trim().split(/\s+/).filter(Boolean).length;
@@ -207,7 +207,7 @@ function save(){F.forEach(k=>S[k]=$(k).value);C.forEach(k=>S[k]=$(k).checked);S.
 document.addEventListener('input',e=>{if(e.target.id!=='day'){save();draw()}});
 document.addEventListener('change',e=>{if(e.target.id==='day'){S.d=+e.target.value;loadDay()}save();draw()});
 document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const g=b.dataset.g;document.querySelectorAll(`[data-g=${g}]`).forEach(x=>x.setAttribute('aria-pressed',x===b));$(g+'-solo').hidden=b.dataset.t!=='solo';$(g+'-ai').hidden=b.dataset.t!=='ai'});
-document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{const n=$(b.dataset.copy),t=b.textContent;try{await navigator.clipboard.writeText(n.textContent);b.textContent='✓ הועתק'}catch(e){const r=document.createRange();r.selectNodeContents(n);getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='סימנתי את הטקסט, העתיקו ידנית'}setTimeout(()=>b.textContent=t,2000)});
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{const n=$(b.dataset.copy),t=b.textContent;if(b.dataset.copy==='plan'&&n.textContent.includes('[')){b.textContent='חסרים פרטים בצעד 1';setTimeout(()=>b.textContent=t,2500);return}try{await navigator.clipboard.writeText(n.textContent);b.textContent='✓ הועתק'}catch(e){const r=document.createRange();r.selectNodeContents(n);getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='סימנתי את הטקסט, העתיקו ידנית'}setTimeout(()=>b.textContent=t,2000)});
 $('copyS').onclick=async()=>{const need=[['sell','מה העסק מוכר'],['pain','מה מציק ללקוחות'],['proof','משהו אמיתי להראות'],['act','משפט הסיום']].filter(([k])=>!$(k).value.trim()).map(x=>x[1]);
  if(need.length){$('why').textContent='עוד לא אפשר להעתיק. חסר בצעד 1: '+need.join(', ');return}
  if(words(val('open'))>7){$('why').textContent='הפתיחה ארוכה מ־7 מילים.';return}
