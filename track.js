@@ -10,7 +10,7 @@ function send(ev,step,label){const k='si-e-'+g+ev+(step??'');
  try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){if(sent[k])return}sent[k]=1;
  navigator.sendBeacon(H,new URLSearchParams({g,ev,step:step??'',label:(label||'').slice(0,60),vid,source}))}
 if(g==='founders'){send('enter');document.getElementById('f').addEventListener('submit',()=>send('signup'));return}
-send('enter');
+send('enter');document.addEventListener('si-lead',()=>send('signup'));
 const main=document.querySelector('main');if(!main)return;
 ['click','input'].forEach(t=>document.addEventListener(t,e=>{if(e.target.closest('main')&&e.target.closest('button,input,textarea,select'))send('start')},true));
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;
