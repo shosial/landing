@@ -492,7 +492,7 @@ const PART=[()=>'ההצעה: '+v('offer'),()=>'הקהל: '+v('aud'),()=>'משפ�
  ()=>C.map(i=>TYPES[i-1][0]+': '+v('d'+i).split('-').reverse().join('/')).join('\n'),
  ()=>['מטרה: '+v('goal')+' · אל '+v('where'),'קהל: '+v('loc'),'תקציב: '+v('budget')+' ₪ ליום, '+v('days')+' ימים',...[1,2,3].map(i=>'מודעה '+i+':\n'+v('ad'+i)),'טופס: '+v('form'),'חזרה לפונים: '+v('follow')].join('\n'),
  ()=>SALE.flatMap(([t,g,fs])=>[t,...fs.map(f=>f[1]+': '+v(f[0]))]).join('\n')];
-const kit=()=>ST.map((s,i)=>done(s)?'— '+s.n+' —\n'+PART[i]():null).filter(Boolean).join('\n\n');
+const kit=()=>ST.map((s,i)=>done(s)?'— '+s.n+' —\n'+PART[i]():null).filter(Boolean).join('\n\n').replace(/\[[^\]\n]*\]/g,'(להשלים)');
 const copyKit=out=>btn('להעתיק את מה שנפתח',async()=>{try{await navigator.clipboard.writeText(kit());out.textContent='✓ הועתק'}catch(e){out.textContent='אפשר לסמן את הטקסט ולהעתיק'}});
 function kitFill(){const k=$('#kitbox');if(!k)return;const n=count();
  $('#kitn').textContent='נפתחו '+n+' מתוך '+N+' חלקים';k.textContent=n?kit():'';
