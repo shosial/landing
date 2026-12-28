@@ -14,7 +14,7 @@ send('enter');document.addEventListener('si-lead',()=>send('signup'));
 const main=document.querySelector('main');if(!main)return;
 ['click','input'].forEach(t=>document.addEventListener(t,e=>{if(e.target.closest('main')&&e.target.closest('button,input,textarea,select'))send('start')},true));
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;
- if(a.href.includes('wa.me/972502411710'))send('whatsapp');else if(a.href.includes('/founders/'))send('founders')},true);
+ if(a.href.includes('wa.me/972502411710'))send('whatsapp');else if(a.href.includes('instagram.com/shiriel_turgeman'))send('follow')},true);
 const quizKey={quiz:'si-quiz','client-roadmap':'si-diagnosis'}[g];
 if(quizKey){
  const look=()=>{let s=0;try{s=JSON.parse(ls(quizKey)).step||0}catch(e){}

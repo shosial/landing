@@ -7,7 +7,7 @@ if(name){const hide=()=>document.querySelectorAll('a[href*="founders/"]').forEac
  hide();new MutationObserver(hide).observe(document.body,{childList:true,subtree:true});
  const hi=document.createElement('p');hi.id='si-hi';hi.style.cssText='text-align:center;font-weight:700;margin:8px 16px';hi.textContent=name+', טוב לראות אותך שוב.';main.before(hi);return}
 const box=document.createElement('form');box.id='si-lead';box.className='card';box.style.cssText='max-width:528px;margin-inline:auto';
-box.innerHTML='<h3>קיבלתם תוצאה. רוצים לשמוע על מדריכים חדשים?</h3><p>משאירים פרטים פעם אחת, ומקבלים מדריכים חדשים ועדכון מייסדים כשהאפליקציה נפתחת. המדריכים פתוחים גם בלי זה.</p>'+
+box.innerHTML='<h3>קיבלתם תוצאה. רוצים לשמוע על מדריכים חדשים?</h3><p>משאירים פרטים פעם אחת, ומקבלים מדריכים חדשים. המדריכים פתוחים גם בלי זה.</p>'+
 '<label class="f" for="l-name">שם</label><input class="in" id="l-name" name="name" required autocomplete="name">'+
 '<label class="f" for="l-email">מייל</label><input class="in" id="l-email" name="email" type="email" required autocomplete="email" dir="ltr">'+
 '<label class="f" for="l-phone">טלפון (לא חובה)</label><input class="in" id="l-phone" name="phone" type="tel" autocomplete="tel" dir="ltr">'+

@@ -228,7 +228,7 @@ function consult(box,summary){
  const full=()=>'היי שיריאל, נתקעתי ואשמח לשאול משהו. '+summary();
  const link=(t,href)=>el('a',{className:'btn quiet',href:href(),target:'_blank',rel:'noopener',onclick:e=>{e.currentTarget.href=href()}},t);
  const act=WHATSAPP?link('לדבר איתי בוואטסאפ',()=>'https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(full())):btn('להעתיק הודעה מוכנה',async()=>{try{await navigator.clipboard.writeText(full());out.textContent='הועתק! עכשיו שולחים לי בהודעה באינסטגרם.'}catch(e){out.textContent=full()}},'gold');
- const c=card('dark',el('h3',{},'נתקעתם? כתבו לי'),preview(full),act,out,el('p',{className:'mute'},'או ',el('a',{className:'link',href:'../founders/?from='+ID},'להצטרף לרשימת המייסדים'),' ולקבל עדכון כשהאפליקציה תיפתח.'));
+ const c=card('dark',el('h3',{},'נתקעתם? כתבו לי'),preview(full),act,out,el('p',{className:'mute'},el('a',{className:'link',href:'https://www.instagram.com/shiriel_turgeman/',target:'_blank',rel:'noopener'},'לעקוב אחריי באינסטגרם'),' ולשמור את הדף, כדי לחזור אליו.'));
  c.dataset.ev='result';box.append(c);
 }
 const who=line=>el('div',{className:'me-card'},el('div',{},el('b',{},'שיריאל תורג׳מן'),el('span',{},line)));
