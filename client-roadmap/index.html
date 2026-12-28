@@ -407,9 +407,12 @@ const SCREENS=[
    const last=S.history[S.history.length-1];const prev=last&&last.join()===s.join()?S.history[S.history.length-2]:last;
    if(!last||last.join()!==s.join()){S.history.push(s);S.history=S.history.slice(-10);if(!last||last.indexOf(Math.min(...last))!==w){S.start=Date.now();S.done={}}save()}
    b.append(card('dark',el('div',{className:'num'},total+'/20'),el('h3',{},'מתחילים מ: '+ST[startAt()].n),P((S.a.stuck?'אמרתם: "'+STUCK[S.a.stuck]+'". ':'')+'המפה נפתחת על התחנה הזו, לפי התשובה והציונים. לא צריך לעבור על הכול לפי הסדר.','mute')));
-   {const st=startAt(),pi={0:0,1:1,2:2,4:2,9:3}[st];if(pi!==undefined)b.append(card('',el('div',{className:'eyebrow'},'הצעד הראשון, היום'),el('h3',{},PT[pi][4][st===4?1:0]),P('רק את זה. כשזה נעשה, ממשיכים במפה.','mute')))}
    b.append(card('',el('h3',{},prev?'כמה השתפרתם מאז':'תמונת המצב'),PT.map(([n],i)=>{const diff=prev?s[i]-prev[i]:0;return el('div',{},el('div',{className:'row'},el('span',{},n),el('span',{},s[i]+'/5'+(diff>0?` ▲ ${diff}`:diff<0?` ▼ ${-diff}`:''))),el('div',{className:'meter'},el('i',{style:`width:${s[i]*20}%`})))})));
    b.append(card('',el('h3',{},'עכשיו עושים את זה'),P('מפת דרך של 10 תחנות: ביו, 6 תכנים, פוסטים נעוצים, היילייטס, תזמון, קמפיין ושיחת מכירה.','mute'),btn('יוצאים למפת הדרך ←',()=>go(7))));
+   {const st=startAt(),pi={0:0,1:1,2:2,4:2,9:3}[st];if(pi!==undefined){
+     if(!S.due||S.dueFor!==S.start){const d=new Date();d.setDate(d.getDate()+3);while(d.getDay()>4)d.setDate(d.getDate()+1);S.due=d.getTime();S.dueFor=S.start;save()}
+     const d=new Date(S.due),day=['ראשון','שני','שלישי','רביעי','חמישי'][d.getDay()]||'ראשון',act=PT[pi][4][st===4?1:0].replace(/[.\s]+$/,'');
+     b.append(card('dark',el('div',{className:'eyebrow'},'עם זה יוצאים מכאן'),el('h3',{},`הצעד שלכם השבוע: ${act}, עד יום ${day} (${d.getDate()}.${d.getMonth()+1}).`),P('רק את זה. כשזה נעשה, ממשיכים במפה.','mute')))}}
    consult(b,()=>waMsg());
    restart(b,'לאבחן שוב ולראות אם השתפרתי')}}];
 
